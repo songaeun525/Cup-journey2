@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>플라스틱 컵의 여행</title>
+<meta name="claude:search" content="플라스틱 컵이 사용된 뒤 바다로 흘러가 우리 몸에 영향을 줄 수 있는 과정을 버튼을 눌러 따라가는 한국어 체험 페이지. 선택에 따라 결말이 달라지고 마지막에 실천 약속을 고른다.">
+<style>
+:root{color-scheme:light;--bg:#e8f6f8;--ink:#0c3440;--card:#fff;--accent:#c8442d;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#07222c;--ink:#e3f4f6;--card:#10333f;--accent:#ff9079;--on:#2a0b05}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#07222c;--ink:#e3f4f6;--card:#10333f;--accent:#ff9079;--on:#2a0b05}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.7;word-break:keep-all}
+main{max-width:30rem;margin:auto;padding:1.5rem}
+#step{font-size:.9rem}
+h1{font-size:1.7rem;line-height:1.3}
+#art{font-size:4.5rem;text-align:center;background:var(--card);border-radius:1rem;padding:1.5rem 0;min-height:7.5rem}
+button{display:block;width:100%;margin:.7rem 0;padding:.9rem;font:inherit;font-weight:700;border:2px solid var(--accent);border-radius:.7rem;background:var(--accent);color:var(--on);cursor:pointer}
+button.alt{background:transparent;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#note{font-weight:700;min-height:1.7em}
+</style>
+</head>
+<body>
+<main>
+<div id="step"></div>
+<h1 id="title"></h1>
+<div id="art" aria-hidden="true"></div>
+<p id="text"></p>
+<p id="note" aria-live="polite"></p>
+<div id="btns"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(step,title,art,text,buttons){
+  $('step').textContent=step;$('title').textContent=title;$('art').textContent=art;$('text').textContent=text;$('note').textContent='';
+  $('btns').replaceChildren(...buttons.map(([label,fn,alt])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;if(alt)b.className='alt';return b}));
+  scrollTo(0,0);
+}
+const start=()=>show('1단계 사용','음료를 다 마셨어요','🥤','나는 방금 다 쓴 플라스틱 컵이에요. 나를 어떻게 할까요?',[['길가에 두고 간다',river],['비우고 분리배출한다',good,true]]);
+const good=()=>show('다른 결말','바다에 가지 않았어요','♻️','제대로 분리배출하면 바다로 흘러갈 위험이 크게 줄어요. 다만 모두 재활용되는 것은 아니어서, 덜 쓰는 것이 가장 좋아요.',[['실천 약속하기',pledge],['길에 버리면 어떻게 될까?',river,true]]);
+const river=()=>show('2단계 이동','비를 타고 떠내려가요','🌧️ 🥤 🌊','바람에 날리고 빗물에 쓸려 빗물받이에 들어갔어요. 하천을 따라 흘러 결국 바다에 도착해요.',[['바다로 가기',broken]]);
+const broken=()=>show('3단계 분해','잘게 부서져요','☀️ 🧩 🌊','햇빛과 파도를 만나 작은 조각이 돼요. 눈에 잘 안 보여도 사라진 게 아니라 미세플라스틱이 된 거예요.',[['우리 몸에는?',harm]]);
+function harm(){
+  const seen=new Set();
+  const facts=[['🫁 호흡기','[공기 흡입] 폐에 쌓여 만성 염증을 일으키거나 천식 등을 악화시키고, 혈류로 들어갈 수 있어요.'],['🍽️ 소화기관','[음식·물 섭취] 위장 점막을 자극하고, 환경호르몬 같은 첨가제나 붙어 있던 독성 물질이 빠져나올 수 있어요.'],['🌀 장','[섭취·혈류 이동] 장내 미생물 균형을 깨고, 장벽 투과성 증가, 점액 감소, 변비를 일으킬 수 있어요.'],['🟤 간','[장·폐에서 혈류 이동] 입자가 쌓여 산화 스트레스, 지방·당 대사 교란, 인슐린 저항성 증가를 일으킬 수 있어요.']];
+  show('4단계 우리 몸','다시 우리에게 돌아와요','🫁 🍽️ 🌀 🟤','네 곳을 모두 눌러 확인해 보세요. 주로 동물·세포 실험에서 제기된 가능성이며, 사람에게 미치는 영향은 연구 중이에요.',facts.map(([name,fact],i)=>[name,()=>{
+    $('art').textContent=name.split(' ')[0];$('note').textContent=fact;seen.add(i);
+    if(seen.size===4&&!$('next')){const b=document.createElement('button');b.id='next';b.textContent='내가 바꿀 수 있는 것';b.onclick=pledge;$('btns').append(b)}
+  },true]));
+}
+const pledge=()=>show('5단계 실천','오늘부터 하나만','🤝','실천할 약속을 하나 골라 주세요.',['텀블러 사용하기','빨대 받지 않기','장바구니 챙기기'].map(p=>[p,()=>done(p),true]));
+const changes={'텀블러 사용하기':['🥤','🫗','일회용 컵에 음료를 담는 일이 줄어, 컵에서 나오는 조각을 삼킬 기회를 줄이는 데 도움이 될 수 있어요.'],'빨대 받지 않기':['🥤','🚫','음료에 닿는 플라스틱이 하나 줄어요. 버려지는 빨대도 줄어요.'],'장바구니 챙기기':['🛍️','👜','버려지는 비닐이 줄면, 잘게 부서져 우리에게 돌아오는 조각도 줄일 수 있어요.']};
+const done=p=>{const [a,b,t]=changes[p];show('약속 완료',p+'를 고르면','',t+' 사람과 바다 친구가 함께 건강해지는 길이에요.',[['다른 약속의 변화 보기',pledge],['처음부터 다시 하기',start,true]]);
+$('art').innerHTML='<svg viewBox="0 0 320 240" width="100%" role="img" aria-label="바닷가에서 사람들과 거북, 물범, 바닷새가 함께 웃는 모습"><rect width="320" height="240" rx="12" fill="#bfe8fa"/><circle cx="38" cy="36" r="20" fill="#ffd54a"/><path d="M0 130q40-14 80 0t80 0t80 0t80 0V240H0z" fill="#4fb3d9"/><path d="M50 150q110-30 220 0v20H50z" fill="#f4dca0"/><path d="M98 150q0-45 20-45t20 45z" fill="#ff8a65"/><path d="M103 122l-20-22M133 122l20-22" stroke="#f3c7a2" stroke-width="9" stroke-linecap="round"/><circle cx="118" cy="86" r="24" fill="#f3c7a2"/><path d="M94 84q2-30 26-28t22 28q-20-4-26-16q-6 12-22 16z" fill="#4a2c20"/><g transform="translate(118 89) scale(1)" fill="none" stroke="#173038" stroke-width="2.5" stroke-linecap="round"><path d="M-10 -2q4-6 8 0M2 -2q4-6 8 0M-7 5q7 9 14 0"/></g><circle cx="106" cy="94" r="3.5" fill="#f28b82"/><circle cx="130" cy="94" r="3.5" fill="#f28b82"/><path d="M172 150q0-45 20-45t20 45z" fill="#66bb6a"/><path d="M177 122l-20-22M207 122l20-22" stroke="#f3c7a2" stroke-width="9" stroke-linecap="round"/><circle cx="192" cy="86" r="24" fill="#f3c7a2"/><path d="M168 84q2-30 26-28t22 28q-20-4-26-16q-6 12-22 16z" fill="#222"/><g transform="translate(192 89) scale(1)" fill="none" stroke="#173038" stroke-width="2.5" stroke-linecap="round"><path d="M-10 -2q4-6 8 0M2 -2q4-6 8 0M-7 5q7 9 14 0"/></g><circle cx="180" cy="94" r="3.5" fill="#f28b82"/><circle cx="204" cy="94" r="3.5" fill="#f28b82"/><g fill="#6cbf6c"><ellipse cx="38" cy="212" rx="22" ry="8" transform="rotate(-25 38 212)"/><ellipse cx="96" cy="214" rx="22" ry="8" transform="rotate(25 96 214)"/><circle cx="104" cy="180" r="21"/></g><path d="M25 207q5-42 42-42t42 42q-42 18-84 0z" fill="#8d6e3f"/><path d="M50 182l17-9 17 9v18l-17 8-17-8z" fill="none" stroke="#e0c38a" stroke-width="2.5"/><g transform="translate(107 178) scale(0.85)" fill="none" stroke="#173038" stroke-width="2.5" stroke-linecap="round"><path d="M-10 -2q4-6 8 0M2 -2q4-6 8 0M-7 5q7 9 14 0"/></g><circle cx="96.8" cy="182.25" r="2.975" fill="#f28b82"/><circle cx="117.2" cy="182.25" r="2.975" fill="#f28b82"/><path d="M305 220q-65 15-105-3l-22 12 8-18-10-14 26 7q15-20 40-22q0-35 33-35t33 35q8 25-3 38z" fill="#9aa9b5"/><ellipse cx="275" cy="188" rx="17" ry="11" fill="#e6ecf0"/><ellipse cx="275" cy="183" rx="5" ry="3.5" fill="#173038"/><path d="M261 188l-22-3M261 193l-20 4M289 188l20-3M289 193l18 4" stroke="#566" stroke-width="1.5"/><path d="M261 170q4-6 8 0M281 170q4-6 8 0M268 192q7 7 14 0" fill="none" stroke="#173038" stroke-width="2.5" stroke-linecap="round"/><path d="M236 58q-22-30-48-12q26-2 40 26zM278 58q22-30 40-12q-20-2-32 26z" fill="#8fa3b0"/><ellipse cx="257" cy="65" rx="27" ry="24" fill="#fff"/><path d="M250 72h14l-7 10z" fill="#f2a524"/><g transform="translate(257 60) scale(0.9)" fill="none" stroke="#173038" stroke-width="2.5" stroke-linecap="round"><path d="M-10 -2q4-6 8 0M2 -2q4-6 8 0M-7 5q7 9 14 0"/></g><circle cx="246.2" cy="64.5" r="3.15" fill="#f28b82"/><circle cx="267.8" cy="64.5" r="3.15" fill="#f28b82"/><g fill="#ef5d73" font-size="20"><text x="145" y="48">♥</text><text x="82" y="62">♥</text><text x="214" y="112">♥</text></g></svg>'};
+start();
+</script>
+</body>
+</html>
